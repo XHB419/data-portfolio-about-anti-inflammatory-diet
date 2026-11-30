@@ -96,10 +96,8 @@
 
 ## 📊 在线看板
 
-👉 **[点击查看交互式数据看板](https://你的用户名.github.io/你的仓库名/)**
+👉 **[点击查看交互式数据看板]( https://xhb419.github.io/data-portfolio-about-anti-inflammatory-diet/)**
 
-> ⚠️ 部署到 GitHub Pages 后，把上面这行链接替换成你的真实地址（见下方「部署」）。
-> 看板支持：悬停看数值、词频切换「按视频数 / 按总次数」、散点横纵轴自由切换。
 
 ---
 
@@ -144,14 +142,6 @@ python scripts/douyin_report.py --xl data/douyin_anti_inflammatory.xlsx --out in
 ```
 
 抓取脚本的容错细节：首试 + 重试 3 次、间隔 2 秒；只对网络异常与 5xx 重试，401/422 这类参数或鉴权错误立即退出并保留已抓到的数据。
-
----
-
-## 🚀 部署（可选）
-
-1. 新建 GitHub 仓库，把本目录全部文件上传。
-2. Settings → Pages → Source 选 `Deploy from a branch`，Branch 选 `main` / `(root)`，保存。
-3. 等 1–2 分钟，得到 `https://<用户名>.github.io/<仓库名>/`，把这个地址填回上面的「在线看板」。
 
 ---
 
