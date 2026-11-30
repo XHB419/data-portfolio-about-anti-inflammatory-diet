@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抖音「抗炎饮食」内容观察 · 115 条视频</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --line:#e3e7ec; --ink:#191c21; --ink2:#5a6472;
+    --muted:#8b939e; --accent:#2f6feb; --accent-2:#0f9b8e; --warm:#d97706;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:40px 20px 80px}
+  header{padding:8px 0 24px;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .kicker{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:600;margin:0 0 6px}
+  h1{font-size:32px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--ink2);font-size:14px;margin:0}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .kpi b{display:block;font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+  .kpi span{font-size:12px;color:var(--muted)}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;margin:16px 0}
+  h2{font-size:19px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+  .lead{color:var(--ink2);font-size:14px;margin:0 0 16px}
+  .cap{color:var(--muted);font-size:13px;margin:12px 0 0;line-height:1.7}
+  .cap b{color:var(--ink2)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .axis text{fill:#98a1ac;font-size:11px}
+  .axis line{stroke:#eceff3}
+  .axis .base{stroke:#d7dce3}
+  .bar{fill:var(--accent);transition:opacity .12s}
+  .bar.dim{fill:#b8c9ea}
+  .bar:hover{opacity:.82}
+  .bar2{fill:var(--accent-2)}
+  .bar2:hover{opacity:.82}
+  .dot{fill:var(--accent);fill-opacity:.55;stroke:#fff;stroke-width:.6}
+  .dot:hover{fill-opacity:.95;r:5}
+  .val{fill:var(--ink2);font-size:11px}
+  #tip{
+    position:fixed;z-index:99;pointer-events:none;max-width:280px;
+    background:rgba(25,28,33,.95);color:#fff;font-size:12.5px;line-height:1.55;
+    padding:9px 11px;border-radius:9px;opacity:0;transform:translateY(4px);
+    transition:opacity .1s,transform .1s;
+  }
+  #tip.on{opacity:1;transform:translateY(0)}
+  #tip b{color:#fff}
+  #tip .m{color:#a9b4c4}
+  .toggles{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  button.tg{
+    font-family:inherit;font-size:13.5px;padding:6px 13px;min-height:34px;cursor:pointer;
+    background:#fff;color:var(--ink2);border:1px solid #cfd6df;border-radius:999px;
+  }
+  button.tg.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  select{
+    font-family:inherit;font-size:14px;padding:6px 10px;min-height:34px;
+    border:1px solid #cfd6df;border-radius:9px;background:#fff;color:var(--ink);
+  }
+  .axis-pick{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:13.5px;color:var(--ink2)}
+  .axis-pick label{display:flex;gap:6px;align-items:center}
+  table.corr{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:6px}
+  table.corr th,table.corr td{padding:8px 6px;text-align:center;border:1px solid var(--line)}
+  table.corr th{color:var(--ink2);font-weight:600;background:#fafbfc}
+  table.corr td:first-child,table.corr th:first-child{text-align:left;padding-left:12px}
+  .foot{color:var(--muted);font-size:13px;line-height:1.9;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+  .foot b{color:var(--ink2)}
+  ul.tight{margin:8px 0 0;padding-left:20px;color:var(--ink2);font-size:13.5px}
+  ul.tight li{margin:4px 0}
+  @media (max-width:760px){
+    .wrap{padding:24px 14px 60px}
+    h1{font-size:25px}
+    .kpis{grid-template-columns:1fr 1fr}
+    .grid2{grid-template-columns:1fr;gap:18px}
+    section.card{padding:18px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">内容观察 / 抖音</p>
+    <h1>「抗炎饮食」在抖音上被讲成了什么</h1>
+    <p class="sub">抓取于 2026-11-29 · TikHub 抖音搜索 API（V2）· 综合排序 · 19 页翻到底 · 共 115 条视频 · 99 个账号</p>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="card">
+    <h2>一、热度是极端的长尾</h2>
+    <p class="lead">点赞数不是均匀分布：一头是几百个赞的日常记录，一头是几十万赞的爆款。左图看点赞分层，右图看视频时长（悬停能看每组的点赞中位数）。</p>
+    <div class="grid2">
+      <div><div id="c-likes"></div></div>
+      <div><div id="c-dur"></div></div>
+    </div>
+    <p class="cap" id="cap-dist"></p>
+  </section>
+
+  <section class="card">
+    <h2>二、文案里的高频词</h2>
+    <p class="lead">对 115 条文案分词后统计（去掉停用词、只保留两字以上的词）。可以切换「出现在多少条视频里」和「总共出现多少次」。</p>
+    <div class="toggles">
+      <button class="tg on" data-mode="docs">按出现视频数</button>
+      <button class="tg" data-mode="freq">按总出现次数</button>
+    </div>
+    <div id="c-words"></div>
+    <p class="cap" id="cap-words"></p>
+  </section>
+
+  <section class="card">
+    <h2>三、四类互动不是一回事</h2>
+    <p class="lead">点赞高不等于转发高。把四个指标两两对照，可以看出这条内容是被「随手赞了」还是被「存下来准备照着做」。</p>
+    <div class="axis-pick">
+      <label>横轴 <select id="ax-x"></select></label>
+      <label>纵轴 <select id="ax-y"></select></label>
+      <span class="muted">悬停看具体视频</span>
+    </div>
+    <div id="c-scatter"></div>
+    <div class="grid2" style="margin-top:18px">
+      <div>
+        <h3 style="font-size:15px;margin:0 0 8px;font-weight:600">Spearman 等级相关</h3>
+        <div id="c-corr"></div>
+      </div>
+      <div>
+        <h3 style="font-size:15px;margin:0 0 8px;font-weight:600">每 1 个赞换来多少别的互动</h3>
+        <div id="c-ratios"></div>
+        <p class="cap" id="cap-corr" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>四、作者基本不重复</h2>
+    <p class="lead">115 条视频来自 99 个账号，绝大多数账号只出现一次。这个话题还没有被少数账号垄断。</p>
+    <div class="grid2">
+      <div><div id="c-authors"></div></div>
+      <div><div id="c-authorDist"></div></div>
+    </div>
+    <p class="cap" id="cap-authors"></p>
+  </section>
+
+  <div class="foot">
+    <p><b>数据与方法</b></p>
+    <ul class="tight">
+      <li>来源：TikHub 抖音搜索 API（<code>fetch_video_search_v2</code>），关键词「抗炎饮食」，综合排序，不限发布时间。</li>
+      <li>抓取：19 页，第 19 页 <code>has_more</code> 归零，说明该排序下的结果已经翻完；跨页重复按 <code>aweme_id</code> 去重，最终 115 条。</li>
+      <li>字段：文案、作者昵称、点赞 / 评论 / 转发 / 收藏、时长（毫秒转秒）、发布时间。</li>
+      <li>相关分析用 Spearman 等级相关（不假设线性、不被极端值带偏），在 Excel 里用 <code>RANK</code> + <code>CORREL</code> 可复现。</li>
+    </ul>
+    <p><b>三个必须说清楚的局限</b></p>
+    <ul class="tight">
+      <li><b>这不是抖音全量。</b>它是这个关键词在「综合排序」下能搜到的那部分，算法给谁流量就会进样本。</li>
+      <li><b>样本严重偏近期。</b>94 条（占 81.7%）发布于 2026 年。所以本报告<b>没有做时间趋势图</b>——画出来反映的是排序偏好，不是话题的真实热度曲线。</li>
+      <li><b>相关性不是因果。</b>「收藏多」和「时长长」可能同涨，但不能说时长导致了收藏。</li>
+    </ul>
+  </div>
+</div>
+
+<div id="tip"></div>
+
+<script>
+const D = {"meta": {"keyword": "抗炎饮食", "total": 115, "nAuthors": 99, "papers": 19, "crawledAt": "2026-11-29", "dateMin": "2022-03-23", "dateMax": "2026-11-29"}, "kpi": {"medianLikes": 2531, "p75Likes": 24077, "maxLikes": 680485, "medianDur": 106.4, "top1Share": 4.3, "year2026": 94}, "likesBins": [{"label": "0–100", "count": 22, "medianLikes": 25}, {"label": "100–500", "count": 22, "medianLikes": 228}, {"label": "500–1k", "count": 5, "medianLikes": 607}, {"label": "1k–5k", "count": 17, "medianLikes": 2531}, {"label": "5k–1万", "count": 9, "medianLikes": 7837}, {"label": "1–5万", "count": 19, "medianLikes": 20437}, {"label": "5–10万", "count": 9, "medianLikes": 74480}, {"label": "10万+", "count": 12, "medianLikes": 147374}], "durBins": [{"label": "<30 秒", "count": 12, "medianLikes": 6576}, {"label": "30–60 秒", "count": 18, "medianLikes": 220}, {"label": "1–2 分", "count": 36, "medianLikes": 1845}, {"label": "2–3 分", "count": 18, "medianLikes": 287}, {"label": "3–5 分", "count": 19, "medianLikes": 13882}, {"label": "5 分以上", "count": 12, "medianLikes": 20613}], "words": [{"word": "抗炎", "docs": 79, "freq": 139}, {"word": "抗炎饮食", "docs": 75, "freq": 107}, {"word": "健康", "docs": 66, "freq": 107}, {"word": "饮食", "docs": 48, "freq": 71}, {"word": "食物", "docs": 30, "freq": 39}, {"word": "早餐", "docs": 29, "freq": 68}, {"word": "科普", "docs": 27, "freq": 28}, {"word": "营养", "docs": 25, "freq": 35}, {"word": "身体", "docs": 19, "freq": 24}, {"word": "生活", "docs": 15, "freq": 18}, {"word": "干净", "docs": 15, "freq": 18}, {"word": "皮肤", "docs": 14, "freq": 15}, {"word": "减脂", "docs": 14, "freq": 19}, {"word": "每天", "docs": 13, "freq": 20}, {"word": "养生", "docs": 11, "freq": 12}, {"word": "炎症", "docs": 11, "freq": 16}, {"word": "坚持", "docs": 11, "freq": 11}, {"word": "搭配", "docs": 10, "freq": 11}, {"word": "慢性炎症", "docs": 10, "freq": 19}, {"word": "知识", "docs": 10, "freq": 12}, {"word": "状态", "docs": 9, "freq": 9}, {"word": "打卡", "docs": 9, "freq": 9}, {"word": "减脂餐", "docs": 8, "freq": 8}, {"word": "宝藏", "docs": 8, "freq": 8}, {"word": "变化", "docs": 7, "freq": 8}], "scatter": [{"like": 203, "cmt": 9, "share": 14, "fav": 81, "author": "三文鱼子洲🐟（顶级抗炎人版）", "desc": "顶级抗炎人夯书推荐 #抗炎饮食 #抗炎饮食带来的身体变化 #抗炎抗衰饮食 #书籍推荐 #值得一看的好书"}, {"like": 35, "cmt": 0, "share": 12, "fav": 20, "author": "赵伟伟", "desc": "#真实生活分享计划#抗炎早餐 哈佛医学院研究表明:持续六周抗炎饮食，能降低体内炎症因子的40%左右，抗炎餐打卡238天，皮肤精力状态越来越好✅#大健康 #养生#你是你吃出来的"}, {"like": 120, "cmt": 23, "share": 20, "fav": 33, "author": "Qiou邱邱", "desc": "中式少油盐控糖抗炎餐，好好吃饭把身体养好 吃的清淡些，各种菜换着吃，均衡饮食！\n好好吃饭吃出健康，吃出美丽！\n#抗炎饮食健康养生 \n#控糖饮食分享 \n#好好吃饭营养早餐 \n#营养早"}, {"like": 1010, "cmt": 317, "share": 210, "fav": 359, "author": "是马达啊", "desc": "践行抗炎生活的第425天 好吃爱吃\n#减脂餐 #抗炎饮食 #真实生活分享计划"}, {"like": 2531, "cmt": 47, "share": 288, "fav": 855, "author": "三文鱼子洲🐟（顶级抗炎人版）", "desc": "抗炎主食最强控糖吃法 #控糖 #健康饮食搭配 #抗炎饮食 #顶级抗炎人 #主食怎么吃"}, {"like": 524, "cmt": 3, "share": 287, "fav": 429, "author": "生命时报", "desc": "#吃好早餐就能帮身体抗炎 #一顿抗炎早餐该怎么吃 实践#抗炎饮食 ，建议大家先从#早餐 入手。"}, {"like": 20437, "cmt": 1503, "share": 4475, "fav": 4042, "author": "厚皮橙", "desc": "#刚需简餐：干净饮食侧重打工人、日常三餐，每天都要用，刚需、省时、好落#简餐#抗炎饮食 #干净饮食"}, {"like": 10278, "cmt": 160, "share": 1859, "fav": 5286, "author": "林博士聊健康", "desc": "好皮肤等于大量的睡眠加大量的抗炎饮食 #自律 #体重管理 #身材管理 #皮肤"}, {"like": 55202, "cmt": 4420, "share": 28739, "fav": 36309, "author": "派大星的星星口袋⭐", "desc": "十块钱抗炎饮食分享 看看十块钱一份做一份抗炎饮食需要多少钱"}, {"like": 12423, "cmt": 357, "share": 2661, "fav": 4615, "author": "精力老布", "desc": "抑郁焦虑一定要降低慢性炎症 #慢性炎症 #抑郁焦虑#补剂"}, {"like": 1978, "cmt": 229, "share": 843, "fav": 1756, "author": "麦可kkk", "desc": "今天来做一杯花青素满满的抗炎蔬果饮，每天一杯，吃干净的食物，身体会给你答案!\n#健康饮食 #抗炎果蔬汁"}, {"like": 32, "cmt": 7, "share": 12, "fav": 19, "author": "Lu屿的抗炎日记", "desc": "每天一杯，吃干净的食物，身体会给你答案!\n哈佛大学的一项研究分析表明，每天5份蔬菜水果对健康最有好处!\n干净的食物会让身体轻盈舒适，在饮食中慢慢改变自己，习惯成自然，会成为更好的自"}, {"like": 131, "cmt": 45, "share": 24, "fav": 30, "author": "是马达啊", "desc": "人生的主线任务就是保持健康， 支线任务就是找些事儿做来更好的保持健康。《抗炎食物》这本书让我对食物和身体有了新的认知。里面提到一个颠覆性观点，可能会解答很多人的困惑，它说现在的人常"}, {"like": 1023, "cmt": 21, "share": 98, "fav": 367, "author": "三文鱼子洲🐟（顶级抗炎人版）", "desc": "顶级抗炎人小众抗炎夯物 #顶级抗炎人#抗炎饮食 #抗炎生活 #抗炎食物 #抗炎饮食健康养生"}, {"like": 1712, "cmt": 23, "share": 628, "fav": 1391, "author": "MsDing", "desc": "抗炎果蔬汁配方🍊油痘肌每天1杯真的稳。#护肤长期主义 #抗炎 #内调美白 #抗炎饮食 #抗炎食物"}, {"like": 707, "cmt": 23, "share": 57, "fav": 171, "author": "三文鱼子洲🐟（顶级抗炎人版）", "desc": "从今天你是一个顶级抗炎人 #顶级抗炎人 #抗炎生活 #抗炎饮食 #抗炎饮食健康养生 #抗炎饮食带来的身体变化"}, {"like": 1886, "cmt": 65, "share": 1222, "fav": 531, "author": "树藤", "desc": "这种家常抗炎餐吃上一周皮肤干净人消肿清爽 #健康饮食搭配 #抗炎饮食 #自己做饭营养又健康 #健康饮食日常分享 #全家健康饮食"}, {"like": 2695, "cmt": 65, "share": 770, "fav": 2111, "author": "熊先生的抗炎日记", "desc": "抗炎早餐，简单好做，懒人5分钟，轻松搞定 抗炎早餐，每天一杯，心情也跟着舒畅！\n喝出好气色，惊喜不断!\n\n自从我开始规律的健康饮食后，身体素质、皮肤状态、精气神儿的改变都让身边的人"}, {"like": 7316, "cmt": 165, "share": 1148, "fav": 4009, "author": "三文鱼子洲🐟（顶级抗炎人版）", "desc": "顶级抗炎人之拼多多大分享 #顶级抗炎人 #抗炎饮食 #抗炎生活 #减脂餐到家 #健康饮食"}, {"like": 290, "cmt": 6, "share": 75, "fav": 225, "author": "营养师赵兆", "desc": "别花冤枉钱！3款抗🔥饮在家做！成本不到¥10 外面一瓶动辄2、30\n糖分还可能很高\n其实自己做不到10块，营养更丰富\n关键搭好3种营养：多酚、膳食纤维、优质脂肪\n分享3杯工作室实测"}, {"like": 34, "cmt": 7, "share": 18, "fav": 16, "author": "方可营养学", "desc": "大抗炎时代，做好这十条 #抗炎饮食 #健康 #生活化减旨 #健康科普"}, {"like": 4752, "cmt": 193, "share": 724, "fav": 1661, "author": "老雷瘦", "desc": "一个好的减脂饮食一定是和抗炎饮食高度重合的饮食。#抗炎饮食 #减脂饮食 #科学饮食科普 #健康减脂越吃越瘦"}, {"like": 132527, "cmt": 13241, "share": 265855, "fav": 10375, "author": "养自已的小齐", "desc": "简简单单又是一餐 #分享我的漂亮饭烹饪技巧 #抗氧化抗衰老 #抗炎饮食 \n不想动脑，吃啥取决于剩啥"}, {"like": 16595, "cmt": 1577, "share": 15051, "fav": 4294, "author": "木木学姐", "desc": "抗炎控糖饮食第24天#控糖饮食  #抗炎饮食 #减脂餐 #健康饮食 #偏口鱼博士"}, {"like": 5279, "cmt": 16, "share": 2540, "fav": 3117, "author": "Tomo刀 张教授", "desc": "全民进入大抗炎时代，坚持这10个理论，远离癌细胞，健康生活 #抗炎 #癌症#tomo刀带头人张兰胜#徐州矿务集团总医院#健康生活"}, {"like": 7635, "cmt": 165, "share": 2600, "fav": 5046, "author": "麦可kkk", "desc": "每天一杯，吃干净的食物，身体会给你答案!\n#抗炎饮食#抗炎果蔬汁"}, {"like": 284, "cmt": 18, "share": 94, "fav": 179, "author": "遇见乌托邦她他的疗愈食谱", "desc": "#抗炎粉#营养早餐#破壁机食谱"}, {"like": 13, "cmt": 2, "share": 1, "fav": 2, "author": "王春玲2", "desc": "今天的抗炎早餐#五颜六色蔬菜 #抗炎早餐 #抗炎饮食"}, {"like": 4108, "cmt": 211, "share": 1232, "fav": 2730, "author": "一只星星", "desc": "网购分享 上次发的被抬了 看到的自己去找 欢迎大家加入网购大军#蔬菜开箱 #网购蔬菜那些事 #蔬菜自由 #抗炎饮食 #网购"}, {"like": 393, "cmt": 67, "share": 121, "fav": 143, "author": "严谨的小磊哥（再瘦20斤就收手）", "desc": "抗炎吃瘦80斤，我为什么要坚持抗炎饮食？ #减脂餐也可以很美味 #抗炎饮食 #减脂饮食分享 #减肥打卡 #真实生活分享计划"}, {"like": 308, "cmt": 1, "share": 126, "fav": 148, "author": "顾博士讲健康", "desc": "大抗炎时代十条必备！！ #健康 #健康科普 #变美 #自我提升 #爱自己"}, {"like": 17455, "cmt": 695, "share": 5975, "fav": 7895, "author": "香菜姐姐", "desc": "抗炎饮食坚持2个月身体变化看得见\n紫甘蓝三文鱼拌饭\n#抗炎饮食 #健康饮食#科普 #干净饮食"}, {"like": 8934, "cmt": 700, "share": 1881, "fav": 5184, "author": "健康的沈泽源", "desc": "超详细的抗炎早餐来啦#抗炎#抗炎早餐#抗炎饮食#地中海饮食 #营养早餐"}, {"like": 419, "cmt": 76, "share": 142, "fav": 57, "author": "王Sir探世界", "desc": "抗炎饮食根本不需要打碎了吃 买补剂不如吃三文鱼#抗炎饮食#干净饮食#减脂早餐#破壁机#王sir探世界"}, {"like": 7, "cmt": 2, "share": 1, "fav": 3, "author": "木木学姐", "desc": "抗炎饮食第七天#抗炎饮食  #健康减脂 #控糖饮食 #晚餐 #减脂"}, {"like": 220837, "cmt": 3377, "share": 244355, "fav": 32803, "author": "哔哔King", "desc": "全民进入大抗炎时代#抗炎"}, {"like": 229163, "cmt": 3023, "share": 88334, "fav": 48347, "author": "珠珠的日常啦", "desc": "大抗炎时代十条必备！！ #健康 #健康科普 #变美 #自我提升 #爱自己"}, {"like": 102, "cmt": 16, "share": 19, "fav": 92, "author": "孙甫医生", "desc": "这些食物有助于抗炎 #抖出健康知识宝藏 #医疗健康创作者训练营 #大数据推荐给有需要的人 #医学科普 #健康前线观察 \n"}, {"like": 8535, "cmt": 415, "share": 3548, "fav": 2845, "author": "阿星好好吃饭", "desc": "这才是普通人吃的抗炎饮食 #抗炎饮食 #营养搭配减脂餐 #抗炎 #好好吃饭 #自律生活"}, {"like": 511, "cmt": 21, "share": 218, "fav": 163, "author": "Arifman", "desc": "抗炎饮食，到底是什么？ 为什么现在大家都在说抗炎？为什么我们要抗炎？#Arifman #健康饮食 #健康科普 #抗炎 #抗炎饮食"}, {"like": 337223, "cmt": 6227, "share": 167288, "fav": 184069, "author": "鹤立烟雨", "desc": "能够减少慢性炎症的抗炎饮食，重点是这五方面。 #抖出健康知识宝藏#医学科普#炎症#抗炎饮食#健康"}, {"like": 50641, "cmt": 15763, "share": 93686, "fav": 5987, "author": "养自已的小齐", "desc": "今日的抗炎饮食安排上了吗😋 分享一下我的抗炎食谱～我向来就喜欢一步到胃的爽感。\n#真实生活分享计划 #谁懂这一口美食的满足感 #抗炎饮食"}, {"like": 27, "cmt": 4, "share": 4, "fav": 9, "author": "LY的抗炎早餐", "desc": "#真实生活分享计划 哈佛医学院研究，持续抗炎6周时间，可以让体内炎症因子下降40%这就是每天吃抗炎早餐的意义，颜色越深的果蔬，抗氧化剂和抗氧化合物越丰富#抗炎早餐#营养早餐#抗炎饮"}, {"like": 94, "cmt": 5, "share": 13, "fav": 53, "author": "康复科郭医生", "desc": "抗炎早餐真的那么神奇嘛？一个视频讲清楚 #抖出健康知识宝藏 #健康知识科普 #饮食健康 #抗炎早餐 #知识避坑"}, {"like": 487, "cmt": 132, "share": 164, "fav": 95, "author": "爱长痘的夏至", "desc": "抗炎饮食100天会有哪些变化呢？ #抗炎饮食 #痘痘 #痘印 #100天打卡 #减脂餐"}, {"like": 2798, "cmt": 130, "share": 276, "fav": 901, "author": "陈大", "desc": "网红“抗炎饮食” 营销过度了，没有吹的那么神乎其神#减脂 #抗炎  #抗炎饮食"}, {"like": 680485, "cmt": 18847, "share": 514497, "fav": 362359, "author": "阿雅", "desc": "第九集 | 搞懂慢性炎症，再谈抗衰！ 体重突然涨了不一定是吃胖了，可能是慢性炎症在捣乱！过度运动原来会加重慢性炎症的活跃！免疫力太强也未必是好事！被称为“万病之源”的慢性炎症到底是"}, {"like": 7086, "cmt": 113, "share": 1560, "fav": 3586, "author": "老班长", "desc": "来看看我做抗炎饮食一周备菜都吃点啥#抗炎饮食"}, {"like": 7873, "cmt": 229, "share": 1462, "fav": 2292, "author": "阿星好好吃饭", "desc": "27岁，挑战100天抗炎饮食day2 #健康饮食搭配 #抗炎饮食 #每日配餐计划 #地中海饮食 #减脂"}, {"like": 62, "cmt": 13, "share": 18, "fav": 33, "author": "疼痛康复徐辉医生", "desc": "能增加免疫力的菜 #免疫力 #食物 #吃出健康 #健康科普"}, {"like": 16134, "cmt": 569, "share": 5546, "fav": 7615, "author": "营养师博博博（配餐版）", "desc": "211抗炎餐，吃起来 #备餐 #健康饮食#抗炎饮食 #超级食物 #健康营养"}, {"like": 26870, "cmt": 6100, "share": 31305, "fav": 31218, "author": "辉手至亿", "desc": "斯坦福大学做了一项实验，追踪了十七周，结果让营养学界都愣了一下，一组人只是改了早餐习惯。十周之后，血液里十九项炎症相关指标全部下降。注意不是降了一两项是十九项全降了，十九项权将这也"}, {"like": 11811, "cmt": 818, "share": 1871, "fav": 6897, "author": "王哪儿跑🌀", "desc": "10年油痘肌血泪总结‼️抗炎是啥？怎么抗炎才有用？ #油痘肌 #痘痘肌 #痘痘 #抗炎 #油痘敏肌"}, {"like": 2298, "cmt": 74, "share": 300, "fav": 644, "author": "Tingting爱护肤", "desc": "174/47 记录30天抗炎饮食+运动的身体变化📝 分享我的30天抗炎饮食+运动挑战啦！会持续记录身体的变化，感兴趣的姐妹可以蹲蹲～\n\n#日常分享 #抗炎 饮食 #30天养成挑战 "}, {"like": 33389, "cmt": 1546, "share": 11914, "fav": 13809, "author": "无心插柳", "desc": "视频播客：《一个视频全面了解抗炎饮食：适合人类的饮食模式》 视频很长，很全面。\n我们每天吃进去的食物，不仅决定了今天有没有吃饱，也在悄悄影响着身体未来的状态。很多人把健康寄托于一种"}, {"like": 83664, "cmt": 1000, "share": 33061, "fav": 38303, "author": "阿锐的健康生活", "desc": "化学博士一口气讲清楚，抗炎饮食每周如何备菜？ #抗炎饮食#超级食物#健康饮食#备菜"}, {"like": 58818, "cmt": 1500, "share": 25909, "fav": 26210, "author": "易呦呦", "desc": "做好抗炎，减肥又快又稳‼️ #减肥 #抗炎 #抗炎生活 #瘦身 #减脂"}, {"like": 22, "cmt": 3, "share": 0, "fav": 0, "author": "小彤 · 弥尚美学", "desc": "这些食物痘肌少吃 #食疗"}, {"like": 45046, "cmt": 696, "share": 8792, "fav": 30365, "author": "小王博士（实验测评版", "desc": "抗炎饮食这样吃，立省一万！ #抗炎饮食 #养生 #饮食健康 #营养餐"}, {"like": 13882, "cmt": 439, "share": 8164, "fav": 11877, "author": "素愈时光", "desc": "C罗41岁冻龄秘诀：抗炎饮食三大核心 本视频仅做科普，不构成专业医疗建议。\n#C罗抗炎饮食 #抗炎抗衰 #冻龄饮食 #饮食抗衰 #养生干货"}, {"like": 192, "cmt": 5, "share": 68, "fav": 102, "author": "Maggie港式营养学（津观科技）", "desc": "30+女人一定要知道，六条抗炎饮食#饮食健康 #抗炎 #健康饮食 #养生"}, {"like": 93619, "cmt": 420, "share": 16547, "fav": 43205, "author": "yiyi的抗炎日记🧃", "desc": "可以喝的护肤品💡\n🍋哈佛大学的一项研究分析表明，每天3份水果和3种蔬菜对健康最有好处！\n🥗干净的食物会让身体轻盈舒适，在饮食中慢慢改变自己，习惯成自然，会成为更好的自己！\n🔥当我开"}, {"like": 23, "cmt": 4, "share": 6, "fav": 10, "author": "赵月平", "desc": "哈佛医学院研究，持续抗炎饮食6周的时间，可以让体内炎症因子下降40%#抗炎饮食#营养早餐#轻食餐#大健康#早餐打卡"}, {"like": 112407, "cmt": 3056, "share": 62176, "fav": 8835, "author": "咖啡不加糖", "desc": "营养健康的抗炎早餐 几块钱一顿的早餐、非要早起自己做，多睡会儿不好吗？这样做只是感动自己而已。\n给孩子做早餐并非要感动谁，只是希望孩子吃的健康。#早餐 #早餐吃什么 #早餐打卡 #"}, {"like": 173, "cmt": 33, "share": 64, "fav": 148, "author": "知悦生活社Jane杰的抗焱生活", "desc": "吃干净的食物，坚持抗焱饮食，会有意想不到的惊喜！ #抗炎抗氧化的饮食分享 #创作者中心 #创作灵感 #营养早餐蛋白质不可或缺 #女生减脂期必备"}, {"like": 118147, "cmt": 3152, "share": 111081, "fav": 79142, "author": "认知管理橘", "desc": "如果你能把抗炎饮食坚持两个月，身体状态一定会有不一样的改变 #知识分享 #认知提升 #干货分享 #人生感悟 #个人成长"}, {"like": 94, "cmt": 7, "share": 13, "fav": 70, "author": "袁圆子", "desc": "每天1️⃣杯，重新养自己 #真实生活分享计划 哈佛大学医学院的一项研究分析表明，每天5份水果和蔬菜对健康的好处最大。从我开始规律的健康饮食后，身体素质、皮肤状态、精气神儿的改变都让"}, {"like": 186, "cmt": 149, "share": 21, "fav": 42, "author": "爱长痘的夏至", "desc": "抗炎饮食第31天！ 整整一个月！这其中的酸甜苦辣只有我自己清楚哈哈哈 #痘痘 #抗炎饮食 #痤疮 #抗炎 #减脂餐"}, {"like": 182, "cmt": 1, "share": 17, "fav": 44, "author": "可乐必妥", "desc": "哈佛医学院推荐的超级抗炎食物 #抗炎 #健康饮食 #抗炎饮食 #抗炎食物"}, {"like": 85126, "cmt": 2682, "share": 36008, "fav": 53063, "author": "甘氨酸镁", "desc": "抗炎饮食怎么搭配？早餐、中餐、晚餐这样吃就够了 抗炎饮食的核心原则只有两件事，第一，减少身体的炎症来源。第二，增加身体的修复原料。#抗炎饮食 #炎症 #健康 #科普 #健康科普"}, {"like": 257, "cmt": 30, "share": 194, "fav": 116, "author": "减重代谢专家夏亚斌", "desc": "为什么全民都在抗炎？“万病之源”慢性炎症到底是什么？ #炎症 #抗炎饮食 #炎症反复发作 #医疗健康创作训练营 #抖出健康知识宝藏"}, {"like": 1126, "cmt": 17, "share": 300, "fav": 348, "author": "偏口鱼博士脱口秀", "desc": "#偏口鱼博士 #抗炎食物 #干净饮食 #减脂 #知识分享"}, {"like": 148, "cmt": 40, "share": 16, "fav": 27, "author": "爱长痘的夏至", "desc": "你们抗炎有效果吗？我继续保持 #抗炎 #痘痘 #痤疮 #抗炎饮食"}, {"like": 21285, "cmt": 542, "share": 8456, "fav": 8690, "author": "夏妍夕Liz", "desc": "一分钟讲清楚我为什么坚持抗炎生活？🥦🥗🫐 #抗炎饮食 #抗炎生活 #减脂 #皮质醇"}, {"like": 8647, "cmt": 249, "share": 3765, "fav": 5846, "author": "蓝胖子抗炎星球", "desc": "🍋每天一杯，吃干净的食物，身体会给你答案！\n哈佛大学的一项研究分析表明，每天3份水果和3种蔬菜对健康最有好处！\n干净的食物会让身体轻盈舒适，在饮食中慢慢改变自己，习惯成自然，会成为"}, {"like": 74480, "cmt": 1683, "share": 17865, "fav": 27985, "author": "陈奕伊Chen11", "desc": "✂️肥不一定会变漂亮，但抗炎会变得超级漂亮🥰 #vlog #一天吃什么 #抗炎饮食 #变美 #健康饮食"}, {"like": 32, "cmt": 1, "share": 6, "fav": 16, "author": "糖胖管理宋医生", "desc": "抗炎饮食怎么吃？记住这五条就够了#抗炎 #饮食 #健康科普不基础  #我的年度健康盘点 #抖出健康知识宝藏"}, {"like": 2789, "cmt": 69, "share": 2084, "fav": 1805, "author": "乳腺外科张剑辉", "desc": "控制住身体慢性炎症就能躲开一堆疾病你敢相信吗？ #乳腺外科张剑辉 #抖出健康知识宝藏 #妈妈健康100问 #慢性炎症 #健康科普"}, {"like": 108, "cmt": 9, "share": 14, "fav": 49, "author": "Lu屿的抗炎日记", "desc": "吃干净的食物，坚持抗炎饮食，会带来意想不到的惊喜。\n个人日常早餐饮食心得分享，供大家参考。\n#抗炎 #破壁机 #纽崔莱 #吃瘦不饿瘦 #二创视频激励计划"}, {"like": 3, "cmt": 2, "share": 0, "fav": 0, "author": "💎哈雷哥的早餐时光", "desc": "#抗炎餐  想吃得健康又抗炎，跟我一起做抗火火🔥餐 "}, {"like": 1676, "cmt": 123, "share": 606, "fav": 683, "author": "童梦黄霆（进群问霆哥）", "desc": "跟着霆哥吃喔，没错的 #抗炎 #抗炎饮食"}, {"like": 71822, "cmt": 2178, "share": 49161, "fav": 38485, "author": "医点通", "desc": "多吃抗炎食物，可以消痘！ #抗炎饮食  #护肤科普  #医点通 #长痘  #抖出健康知识宝藏"}, {"like": 37065, "cmt": 2009, "share": 17334, "fav": 27257, "author": "Lu屿的抗炎日记", "desc": "吃干净的食物，坚持抗炎饮食，会带来意想不到的惊喜。\n#二创视频激励计划 #抗炎 #破壁机 #纽崔莱 #吃瘦不饿瘦"}, {"like": 214653, "cmt": 4533, "share": 141121, "fav": 147221, "author": "薄世宁医生", "desc": "降低慢性炎症的六大类食物 #慢性炎症 #抗炎饮食 #炎症反复发作 #优质脂肪 #饮食健康"}, {"like": 10, "cmt": 2, "share": 3, "fav": 7, "author": "娟子的抗炎食谱🍊", "desc": "🍊K炎早餐，身ti皮fu变化真的太惊喜！#抖音二创激励计划 #青年创作扶持计划 #抗炎早餐 #真实生活记录"}, {"like": 607, "cmt": 3, "share": 118, "fav": 771, "author": "SKY— 57岁依诺的抗炎生活", "desc": "7天抗炎减脂食谱｜吃对=瘦+皮肤发光✨\n节后经常长痘、水肿、易疲惫？\n跟着这张中式餐单来吃，抗炎、减脂一步到位！\n #健康饮食 #健康生活 #抗炎食谱#减脂计划#营养早餐"}, {"like": 41651, "cmt": 804, "share": 15315, "fav": 14533, "author": "刘磊医生说肠菌", "desc": "九大抗炎饮食！#抗炎饮食 #肠道菌群 #肠道健康 #肠易激综合征 #肠菌移植刘磊"}, {"like": 7837, "cmt": 755, "share": 3732, "fav": 5424, "author": "归去归来", "desc": "不起眼沙丁鱼竟是抗炎王？营养吊打补剂，长寿密码藏这！ 你绝对想不到，超市几块钱一罐的沙丁鱼，是被严重低估的 “抗炎长寿王”！\n它每 100 克含近千毫克 omega-3（直接覆盖每"}, {"like": 814, "cmt": 72, "share": 305, "fav": 239, "author": "小黄（抗炎饮食）", "desc": "抗炎最佳时间就是早上#抗炎粉 #抗炎 #抗炎饮食 #抗炎早餐"}, {"like": 11, "cmt": 5, "share": 2, "fav": 2, "author": "宁静致远", "desc": "🔥5分钟抗炎早餐天花板！全年龄段姐妹闭眼冲，吃完整天超舒服\n#抗炎早餐 #健康早餐 #女性轻养生 #吃出好状态 #养生早餐"}, {"like": 123506, "cmt": 9078, "share": 13571, "fav": 12480, "author": "厚皮橙", "desc": "我的控t抗yan早餐，不用开火甚好#轻食#抗炎饮食 #减脂人的一日三餐 #早餐"}, {"like": 131957, "cmt": 3937, "share": 53636, "fav": 71473, "author": "归去归来", "desc": "哈佛认证！10 种天然抗炎王，吃对赶跑慢性炎症 身体里的 “隐形火苗”—— 慢性炎症，正在悄悄伤健康！哈佛健康 2024 年文献明确：饮食是抗炎关键武器！这 10 种食物（番茄 /"}, {"like": 84772, "cmt": 2958, "share": 38452, "fav": 69955, "author": "Star星星（代谢健康）", "desc": "清除内脏脂肪：就吃这10类抗炎食物 #内脏脂肪#控糖#抗炎#抗炎饮食#减肥"}, {"like": 16842, "cmt": 222, "share": 6929, "fav": 11251, "author": "黄莹雪皮肤科医生", "desc": "想比同龄人年轻，抗炎饮食怎么吃？#抗炎 #健康饮食 #抗炎饮食 #医疗科普 #皮肤"}, {"like": 2910, "cmt": 332, "share": 1568, "fav": 3147, "author": "和婉君一起抗🔥", "desc": "抗炎早餐🍳300天Day46🍒\n今日份K炎饮食🍇\n坚持抗炎饮食40多天啦🌽\n真是后悔没早点了解抗炎粉🍓\n#营养早餐 #大健康#我的早餐打卡#早餐#抗炎饮食"}, {"like": 124767, "cmt": 6432, "share": 68787, "fav": 51836, "author": "王Sir探美业", "desc": "抗炎竟然有机会比同龄人年轻10岁 抗炎竟然比同龄人年轻10岁#抗炎#抗炎饮食#抗衰#干净饮食#王sir探美业"}, {"like": 8, "cmt": 0, "share": 2, "fav": 7, "author": "梦游追剧", "desc": "抗炎#治疗#饮食 #健康 #科普 #长寿"}, {"like": 16, "cmt": 2, "share": 1, "fav": 3, "author": "Lily健康营养师", "desc": "早餐别瞎吃！要么量不够，要么太单一，要么营养失衡。我的抗炎早餐法：科学配比蛋白质+碳水+优质脂肪+纤维，精准控炎、稳代谢，吃出全天高能量！#抗炎#营养早餐#大健康"}, {"like": 54, "cmt": 6, "share": 3, "fav": 23, "author": "玛娜大A创业乐园", "desc": "#健康饮食搭配 #抗炎早餐#营养早餐 \n抗炎早餐5+1公式"}, {"like": 41075, "cmt": 276, "share": 10652, "fav": 26802, "author": "@象腿姑娘", "desc": "低成本变美从日复一日抗炎开始 抗炎先从饮食入手，次之调整习惯，再次之引入补剂\n#日常唠嗑 #减肥 #抗炎"}, {"like": 463, "cmt": 102, "share": 140, "fav": 362, "author": "云希妈妈呀", "desc": "抗炎早餐🥣300天Day18🍒\n这是今日份的搭配🌸\n每天按照中国居民膳食指南👍\n吃够12种五颜六色食物🥒\n给身体更多修复的营养🍅\n#营养早餐 #大健康#我的早餐打卡#早餐#养生"}, {"like": 11, "cmt": 0, "share": 4, "fav": 12, "author": "文凯是我", "desc": "抗炎🔥食物TOP10！你知道都有哪些吗？\n#抗炎饮食#平衡免疫#2025年诺贝尔医学奖#大健康"}, {"like": 53, "cmt": 5, "share": 7, "fav": 39, "author": "西姐慢时光", "desc": "我的日常餐食离不开的，已经吃了6年的膳食就是花青素！今天为大家分享几种日常饮食中富含花青素的食物，记得点赞收藏！#花青素 #蓝莓 #科学饮食 #素食 #60后"}, {"like": 31235, "cmt": 1027, "share": 8539, "fav": 14735, "author": "阿阔", "desc": "多吃抗炎食物 可以消痘#干货分享 #知识分享 #痘痘"}, {"like": 3853, "cmt": 114, "share": 1366, "fav": 2984, "author": "精英营养～桃子", "desc": "㊙️7种抗炎食物⚠️远离慢性🔥症 #抗炎饮食 #抗慢性炎症  ﻿﻿#健康科普 #吃出健康 ﻿﻿#健康饮食"}, {"like": 281, "cmt": 12, "share": 108, "fav": 230, "author": "注册营养师琳君", "desc": "想要远离炎症一定要多吃6种食物#营养搭配 #抗炎 #抗炎饮食 #抗炎食物 #健康"}, {"like": 65, "cmt": 10, "share": 20, "fav": 44, "author": "海娜妈咪", "desc": "0成本抗老方法，你知道吗？ #健康科普 #宝妈分享 #抗老 #变美 #干货分享"}, {"like": 5, "cmt": 0, "share": 2, "fav": 0, "author": "康桥", "desc": "#健康 #慢性病"}, {"like": 162221, "cmt": 3140, "share": 86388, "fav": 105168, "author": "薄世宁医生", "desc": "吃这十类食物，有效降低慢性炎症 #薄世宁 #医学通识 #命悬一线我不放手 #慢性炎症 #炎症"}, {"like": 182, "cmt": 8, "share": 35, "fav": 34, "author": "朝朝de美学小栈", "desc": "炎症战痘黑/红名单❗吃错=让毛孔放烟花🎆 你的小脸蛋也红扑扑吗？\n#抗炎 #皮肤 #消炎  #湿气 #敏感肌"}, {"like": 253, "cmt": 3, "share": 104, "fav": 181, "author": "上海六院老年病科章医生", "desc": "什么是抗炎饮食 #抗炎 #关节炎 #消炎食物 #硬核健康科普行动"}, {"like": 39149, "cmt": 730, "share": 15833, "fav": 24752, "author": "营养师顾中一", "desc": "抗炎饮食6大原则，一看就懂！ #抗炎饮食 #营养科普 #营养搭配 #饮食健康 #抗炎"}, {"like": 3756, "cmt": 95, "share": 839, "fav": 1923, "author": "皮肤科李文", "desc": "脸上反复长痘，教你个内调方法！ #痘痘 #内调祛痘 #祛痘 #中医 #健康科普"}, {"like": 17393, "cmt": 669, "share": 11527, "fav": 10237, "author": "北大皮肤科-胡小平博士", "desc": "脸上痘痘不断长，可能和你的这三个行为有关！#痘痘 #青春痘 #护肤 #痤疮 #变美"}, {"like": 408, "cmt": 6, "share": 230, "fav": 125, "author": "人民健康研究", "desc": "你知道抗炎症的食材都有哪些吗？快艾特你的小伙伴一起来看~#健康科普 #炎症 #抗炎 #健康观察 "}], "spearman": {"labels": ["点赞", "评论", "转发", "收藏"], "matrix": [[1.0, 0.935, 0.986, 0.982], [0.935, 1.0, 0.933, 0.907], [0.986, 0.933, 1.0, 0.974], [0.982, 0.907, 0.974, 1.0]]}, "ratios": [{"label": "收藏 / 点赞", "v": 0.472}, {"label": "转发 / 点赞", "v": 0.339}, {"label": "评论 / 点赞", "v": 0.038}], "favOverHalf": 47.8, "authors": {"top": [{"name": "三文鱼子洲🐟（顶级抗炎人版）", "n": 5}, {"name": "Lu屿的抗炎日记", "n": 3}, {"name": "爱长痘的夏至", "n": 3}, {"name": "是马达啊", "n": 2}, {"name": "厚皮橙", "n": 2}, {"name": "麦可kkk", "n": 2}, {"name": "养自已的小齐", "n": 2}, {"name": "木木学姐", "n": 2}, {"name": "阿星好好吃饭", "n": 2}, {"name": "薄世宁医生", "n": 2}, {"name": "归去归来", "n": 2}, {"name": "赵伟伟", "n": 1}], "dist": [{"videos": 1, "authors": 88}, {"videos": 2, "authors": 8}, {"videos": 3, "authors": 2}, {"videos": 5, "authors": 1}], "nAuthors": 99}};
+
+/* ---------- 基础工具 ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function E(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function fmt(n){
+  n = Number(n) || 0;
+  if (n >= 10000) return (n/10000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/,"") + " 万";
+  return n.toLocaleString("zh-CN");
+}
+/* 用容器的实际像素宽度做 viewBox 宽度：SVG 不再被整体缩放，
+   手机上的字号就和桌面一样是真尺寸，不会缩成 5px。 */
+function chartW(host, max){
+  const w = (host && host.clientWidth) ? host.clientWidth : 340;
+  return Math.max(280, Math.min(max, Math.round(w)));
+}
+const tip = document.getElementById("tip");
+function showTip(html, ev){
+  tip.innerHTML = html;
+  tip.classList.add("on");
+  moveTip(ev);
+}
+function moveTip(ev){
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > window.innerHeight - 8) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip(){ tip.classList.remove("on"); }
+function bindTip(node, html){
+  node.addEventListener("mouseenter", function(e){ showTip(html, e); });
+  node.addEventListener("mousemove", moveTip);
+  node.addEventListener("mouseleave", hideTip);
+}
+
+/* ---------- KPI ---------- */
+(function(){
+  const k = D.kpi, m = D.meta;
+  const items = [
+    [m.total, "条视频"],
+    [fmt(k.medianLikes), "点赞中位数"],
+    [fmt(k.p75Likes), "点赞 P75"],
+    [m.nAuthors, "个账号"]
+  ];
+  document.getElementById("kpis").innerHTML = items.map(function(it){
+    return '<div class="kpi"><b>' + it[0] + '</b><span>' + it[1] + '</span></div>';
+  }).join("");
+})();
+
+/* ---------- 通用柱状图（竖向） ---------- */
+function niceStep(raw){
+  if (!(raw > 0)) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const n = raw / p;
+  const m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+  return m * p;
+}
+function barChart(host, bins, opts){
+  const W = chartW(host, 480), H = 280, P = {l:46, r:12, t:30, b:70};
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const rawMax = Math.max.apply(null, bins.map(function(b){ return b.count; })) || 1;
+  const step = niceStep(rawMax / 4);
+  const max = Math.ceil(rawMax / step) * step;   // 纵轴顶到整数刻度，刻度就不会出现 6 / 17 这种数
+  host.innerHTML = "";
+  const svg = E("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.aria}, host);
+
+  // 横向网格 + 纵轴刻度
+  const g = E("g", {class:"axis"}, svg);
+  const nTicks = Math.round(max / step);
+  for (let i = 0; i <= nTicks; i++){
+    const v = step * i, y = P.t + ih - ih * v / max;
+    E("line", {x1:P.l, x2:W-P.r, y1:y, y2:y, stroke:"#eceff3"}, g);
+    E("text", {x:P.l-8, y:y+4, "text-anchor":"end"}, g).textContent = v;
+  }
+
+  const bw = iw / bins.length;
+  bins.forEach(function(b, i){
+    const bh = max ? ih * b.count / max : 0;
+    const x = P.l + bw * i + bw * 0.16;
+    const w = bw * 0.68;
+    const y = P.t + ih - bh;
+    const r = E("rect", {
+      class: "bar", x:x, y:y, width:w, height:Math.max(bh, b.count ? 2 : 0),
+      rx: Math.min(5, w/2)
+    }, svg);
+    const extra = opts.extra ? opts.extra(b) : "";
+    bindTip(r, "<b>" + b.label + "</b><br>" + b.count + " 条 · 占 " +
+              (D.meta.total ? (b.count / D.meta.total * 100).toFixed(1) : "0") + "%" + extra);
+    E("text", {class:"val", x:x + w/2, y:y-5, "text-anchor":"middle"}, svg).textContent = b.count || "";
+    E("text", {class:"val", x:x + w/2, y:P.t + ih + 16, "text-anchor":"middle",
+               transform:"rotate(-28 " + (x+w/2) + " " + (P.t+ih+16) + ")"}, svg).textContent = b.label;
+  });
+
+  E("line", {x1:P.l, x2:W-P.r, y1:P.t+ih, y2:P.t+ih, stroke:"#d7dce3"}, svg);
+  E("text", {class:"val", x:P.l, y:H-6}, svg).textContent = opts.xTitle;
+  E("text", {class:"val", x:W-P.r, y:14, "text-anchor":"end"}, svg).textContent = "条数";
+}
+
+/* ---------- 图 1：点赞分层 ---------- */
+function renderLikes(){
+  barChart(document.getElementById("c-likes"), D.likesBins,
+    {aria:"点赞数分层", xTitle:"点赞数区间", extra:function(b){
+      return "<br><span class='m'>该组点赞中位数 " + fmt(b.medianLikes) + "</span>";
+    }});
+}
+
+/* ---------- 图 2：时长分布 ---------- */
+function renderDur(){
+  barChart(document.getElementById("c-dur"), D.durBins,
+    {aria:"视频时长分布", xTitle:"视频时长", extra:function(b){
+      return "<br><span class='m'>该组点赞中位数 " + fmt(b.medianLikes) + "</span>";
+    }});
+}
+
+(function(){
+  const under500 = D.likesBins[0].count + D.likesBins[1].count;
+  const over50k = D.likesBins[6].count + D.likesBins[7].count;
+  const longBin = D.durBins[5], shortBin = D.durBins[1];
+  document.getElementById("cap-dist").innerHTML =
+    "点赞中位数 <b>" + fmt(D.kpi.medianLikes) + "</b>，最高一条 <b>" + fmt(D.kpi.maxLikes) +
+    "</b>，差 <b>" + Math.round(D.kpi.maxLikes / Math.max(D.kpi.medianLikes, 1)) + " 倍</b>：" +
+    under500 + " 条不到 500 赞，" + over50k + " 条超过 5 万赞。" +
+    "时长这一侧是反直觉的——" + longBin.label + "的视频点赞中位数 <b>" + fmt(longBin.medianLikes) +
+    "</b>，" + shortBin.label + "的只有 <b>" + fmt(shortBin.medianLikes) + "</b>。" +
+    "样本里的长视频多是讲解型科普（「化学博士一口气讲清楚…」），短视频多是日常打卡，" +
+    "所以这个差异更可能来自<b>内容类型</b>，不能读成「视频越长越招赞」。";
+})();
+
+/* ---------- 图 3：词频 ---------- */
+let wordMode = "docs";
+function renderWords(){
+  const host = document.getElementById("c-words");
+  const list = D.words.slice().sort(function(a,b){ return b[wordMode] - a[wordMode]; });
+  const key = wordMode;
+  const max = list.length ? Math.max.apply(null, list.map(function(x){ return x[key]; })) : 1;
+
+  const rowH = 25, W = chartW(host, 760);
+  const P = {l: Math.round(Math.min(160, W * 0.36)), r: 56, t: 8, b: 8};
+  const H = list.length * rowH + P.t + P.b;
+  host.innerHTML = "";
+  const svg = E("svg", {viewBox:"0 0 " + W + " " + H, role:"img", "aria-label":"高频词"}, host);
+
+  list.forEach(function(x, i){
+    const y = P.t + i * rowH;
+    const bw = (W - P.l - P.r) * x[key] / max;
+    E("text", {class:"val", x:P.l-10, y:y+rowH*0.62, "text-anchor":"end", fill:"#3a4350"}, svg).textContent = x.word;
+    const r = E("rect", {class:"bar" + (wordMode === "freq" ? " bar2" : ""), x:P.l, y:y+4,
+                         width:Math.max(bw, 2), height:rowH-11, rx:4}, svg);
+    bindTip(r, "<b>" + x.word + "</b><br>出现在 " + x.docs + " 条视频里<br>总共出现 " + x.freq + " 次");
+    E("text", {class:"val", x:P.l + Math.max(bw,2) + 8, y:y+rowH*0.62}, svg).textContent = x[key];
+  });
+}
+document.querySelectorAll("button.tg").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    wordMode = btn.dataset.mode;
+    document.querySelectorAll("button.tg").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    renderWords();
+  });
+});
+document.getElementById("cap-words").innerHTML =
+  "前三个词是 <b>" + D.words.slice(0,3).map(function(x){ return x.word; }).join("、") +
+  "</b>，几乎每条文案都会带。注意：这几个词本来就嵌在搜索词里（抗炎 / 饮食 / 炎症），属于「关键词自带」的高频，不代表它们是内容的独有特征——真正有信息量的是排在中间那些（做法、食材、人群相关的词）。";
+
+/* ---------- 图 4：散点 ---------- */
+const AXES = {
+  like:  {name:"点赞", get:function(p){ return p.like; }},
+  cmt:   {name:"评论", get:function(p){ return p.cmt; }},
+  share: {name:"转发", get:function(p){ return p.share; }},
+  fav:   {name:"收藏", get:function(p){ return p.fav; }}
+};
+const selX = document.getElementById("ax-x");
+const selY = document.getElementById("ax-y");
+Object.keys(AXES).forEach(function(k){
+  selX.appendChild(new Option(AXES[k].name, k));
+  selY.appendChild(new Option(AXES[k].name, k));
+});
+selX.value = "like"; selY.value = "fav";
+
+function logTicks(maxV){
+  const out = [];
+  const top = Math.log10(Math.max(maxV, 1) + 1);
+  for (let p = 0; p <= Math.ceil(top); p++) out.push(p);
+  return out;
+}
+function renderScatter(){
+  const host = document.getElementById("c-scatter");
+  const ax = AXES[selX.value], ay = AXES[selY.value];
+  const W = chartW(host, 760), H = 420, P = {l:58, r:18, t:16, b:52};
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+
+  const maxX = Math.max.apply(null, D.scatter.map(ax.get));
+  const maxY = Math.max.apply(null, D.scatter.map(ay.get));
+  const nX = Math.max(1, Math.ceil(Math.log10(maxX + 1)));
+  const nY = Math.max(1, Math.ceil(Math.log10(maxY + 1)));
+
+  function sx(v){ return P.l + iw * Math.log10(v + 1) / Math.max(nX, 1); }
+  function sy(v){ return P.t + ih - ih * Math.log10(v + 1) / Math.max(nY, 1); }
+
+  host.innerHTML = "";
+  const svg = E("svg", {viewBox:"0 0 " + W + " " + H, role:"img", "aria-label":"互动指标散点"}, host);
+
+  for (let p = 0; p <= nX; p++){
+    const x = sx(Math.pow(10, p) - 1);
+    E("line", {x1:x, x2:x, y1:P.t, y2:P.t+ih, stroke:"#f0f2f5"}, svg);
+    E("text", {class:"val", x:x, y:P.t+ih+18, "text-anchor":"middle"}, svg).textContent =
+      p === 0 ? "0" : (p >= 4 ? (Math.pow(10,p-4) + " 万") : Math.pow(10,p));
+  }
+  for (let p = 0; p <= nY; p++){
+    const y = sy(Math.pow(10, p) - 1);
+    E("line", {x1:P.l, x2:P.l+iw, y1:y, y2:y, stroke:"#f0f2f5"}, svg);
+    E("text", {class:"val", x:P.l-8, y:y+4, "text-anchor":"end"}, svg).textContent =
+      p === 0 ? "0" : (p >= 4 ? (Math.pow(10,p-4) + " 万") : Math.pow(10,p));
+  }
+
+  D.scatter.forEach(function(pt){
+    const c = E("circle", {class:"dot", cx:sx(ax.get(pt)), cy:sy(ay.get(pt)), r:4}, svg);
+    bindTip(c, "<b>" + pt.author + "</b><br><span class='m'>" + pt.desc + "…</span><br>" +
+             ax.name + " " + fmt(ax.get(pt)) + " · " + ay.name + " " + fmt(ay.get(pt)));
+  });
+
+  E("text", {class:"val", x:P.l+iw/2, y:H-6, "text-anchor":"middle"}, svg).textContent = ax.name + "数（对数刻度）";
+  E("text", {class:"val", x:12, y:P.t+ih/2, "text-anchor":"middle",
+             transform:"rotate(-90 12 " + (P.t+ih/2) + ")"}, svg).textContent = ay.name + "数（对数刻度）";
+}
+selX.addEventListener("change", renderScatter);
+selY.addEventListener("change", renderScatter);
+
+/* ---------- 相关矩阵 ---------- */
+function renderCorr(){
+  const m = D.spearman.matrix, L = D.spearman.labels;
+  let html = "<table class='corr'><tr><th></th>";
+  L.forEach(function(l){ html += "<th>" + l + "</th>"; });
+  html += "</tr>";
+  m.forEach(function(row, i){
+    html += "<tr><th>" + L[i] + "</th>";
+    row.forEach(function(v, j){
+      const a = Math.min(Math.abs(v), 1);
+      const bg = i === j ? "#f0f4fb" : "rgba(47,111,235," + (a * 0.26).toFixed(3) + ")";
+      html += "<td style='background:" + bg + "'>" + (i === j ? "—" : v.toFixed(2)) + "</td>";
+    });
+    html += "</tr>";
+  });
+  html += "</table>";
+  document.getElementById("c-corr").innerHTML = html;
+
+  // 相关系数彼此差不多，分不出「赞派 / 存派」；改用比值
+  let mn = 1, mx = 0;
+  m.forEach(function(row, i){
+    row.forEach(function(v, j){ if (i !== j){ mn = Math.min(mn, v); mx = Math.max(mx, v); } });
+  });
+
+  renderRatios();
+
+  const rr = {};
+  D.ratios.forEach(function(x){ rr[x.label] = x.v; });
+  document.getElementById("cap-corr").innerHTML =
+    "四个指标的相关系数都在 <b>" + mn.toFixed(2) + "–" + mx.toFixed(2) +
+    "</b> 之间，几乎同步涨落——光看相关分不出「赞派」和「存派」。改看比值就清楚了：每 1 个赞平均换来 <b>" +
+    rr["收藏 / 点赞"].toFixed(2) + "</b> 个收藏、" + rr["转发 / 点赞"].toFixed(2) +
+    " 个转发，只有 <b>" + rr["评论 / 点赞"].toFixed(2) + "</b> 条评论。有 <b>" + D.favOverHalf +
+    "%</b> 的视频收藏数超过点赞数的一半，典型动作是「先存下来，回头照着买菜」，而不是在评论区讨论。比值仍是相关，不是因果。";
+}
+
+/* 比值图：相关系数彼此太像，只有比值能把「存」和「转」分开 */
+function renderRatios(){
+  const host = document.getElementById("c-ratios");
+  const list = D.ratios;
+  const W = chartW(host, 480), rowH = 46;
+  const P = {l: Math.round(Math.min(104, W * 0.30)), r: 60, t: 6, b: 24};
+  const H = list.length * rowH + P.t + P.b;
+  const max = Math.max.apply(null, list.map(function(x){ return x.v; })) || 1;
+  host.innerHTML = "";
+  const svg = E("svg", {viewBox:"0 0 " + W + " " + H, role:"img", "aria-label":"互动比值"}, host);
+  list.forEach(function(x, i){
+    const y = P.t + i * rowH;
+    const bw = (W - P.l - P.r) * x.v / max;
+    E("text", {class:"val", x:P.l-10, y:y+rowH*0.62, "text-anchor":"end", fill:"#3a4350"}, svg).textContent = x.label;
+    const r = E("rect", {class:"bar2", x:P.l, y:y+10, width:Math.max(bw,2), height:rowH-22, rx:4}, svg);
+    bindTip(r, "<b>" + x.label + "</b><br>中位数 " + x.v.toFixed(3) + "：每 1 个赞对应 " + x.v.toFixed(2) + " 个");
+    E("text", {class:"val", x:P.l+Math.max(bw,2)+8, y:y+rowH*0.62}, svg).textContent = x.v.toFixed(2);
+  });
+  E("text", {class:"val", x:P.l, y:H-6}, svg).textContent = "中位数：每 1 个赞对应的数量";
+}
+
+/* ---------- 图 5：作者 ---------- */
+function renderAuthors(){
+  const host = document.getElementById("c-authors");
+  host.innerHTML = "";
+  const list = D.authors.top;
+  const max = Math.max.apply(null, list.map(function(x){ return x.n; }));
+  const rowH = 26, W = chartW(host, 460);
+  const P = {l: Math.round(Math.min(130, W * 0.34)), r: 46, t: 8, b: 26};
+  const H = list.length * rowH + P.t + P.b;
+  const svg = E("svg", {viewBox:"0 0 " + W + " " + H, role:"img", "aria-label":"高产作者"}, host);
+  list.forEach(function(x, i){
+    const y = P.t + i * rowH;
+    const bw = (W - P.l - P.r) * x.n / max;
+    E("text", {class:"val", x:P.l-10, y:y+rowH*0.64, "text-anchor":"end", fill:"#3a4350"}, svg).textContent =
+      x.name.length > 10 ? x.name.slice(0, 10) + "…" : x.name;
+    const r = E("rect", {class:"bar", x:P.l, y:y+5, width:Math.max(bw,2), height:rowH-12, rx:4}, svg);
+    bindTip(r, "<b>" + x.name + "</b><br>" + x.n + " 条视频");
+    E("text", {class:"val", x:P.l+Math.max(bw,2)+8, y:y+rowH*0.64}, svg).textContent = x.n;
+  });
+  E("text", {class:"val", x:P.l, y:H-6}, svg).textContent = "发布条数最多的 " + list.length + " 个账号";
+}
+
+function renderAuthorDist(){
+  const host = document.getElementById("c-authorDist");
+  host.innerHTML = "";
+  const list = D.authors.dist;
+  const max = Math.max.apply(null, list.map(function(x){ return x.authors; }));
+  const W = chartW(host, 480), H = 260, P = {l:46, r:12, t:14, b:56};
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const svg = E("svg", {viewBox:"0 0 " + W + " " + H, role:"img", "aria-label":"作者发布条数分布"}, host);
+  for (let i = 0; i <= 4; i++){
+    const y = P.t + ih - ih * i / 4;
+    E("line", {x1:P.l, x2:W-P.r, y1:y, y2:y, stroke:"#eceff3"}, svg);
+    E("text", {class:"val", x:P.l-8, y:y+4, "text-anchor":"end"}, svg).textContent = Math.round(max*i/4);
+  }
+  const bw = iw / list.length;
+  list.forEach(function(x, i){
+    const bh = ih * x.authors / max;
+    const w = bw * 0.6, bx = P.l + bw*i + bw*0.2;
+    const r = E("rect", {class:"bar2", x:bx, y:P.t+ih-bh, width:w, height:Math.max(bh,2), rx:4}, svg);
+    bindTip(r, "<b>发 " + x.videos + " 条的账号</b><br>" + x.authors + " 个");
+    E("text", {class:"val", x:bx+w/2, y:P.t+ih-bh-6, "text-anchor":"middle"}, svg).textContent = x.authors;
+    E("text", {class:"val", x:bx+w/2, y:P.t+ih+18, "text-anchor":"middle"}, svg).textContent = x.videos + " 条";
+  });
+  E("line", {x1:P.l, x2:W-P.r, y1:P.t+ih, y2:P.t+ih, stroke:"#d7dce3"}, svg);
+  E("text", {class:"val", x:P.l, y:H-6}, svg).textContent = "每个账号发了几条";
+}
+
+/* ---------- 首绘 + 宽度变化时重绘 ---------- */
+function renderAll(){
+  renderLikes();
+  renderDur();
+  renderWords();
+  renderScatter();
+  renderRatios();
+  renderAuthors();
+  renderAuthorDist();
+}
+
+renderCorr();   // 相关矩阵是 HTML 表格 + 文字，不依赖宽度，只画一次
+renderAll();
+
+let resizeTimer = null;
+window.addEventListener("resize", function(){
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(renderAll, 160);
+});
+
+document.getElementById("cap-authors").innerHTML =
+  "高产账号也只有 <b>" + (D.authors.top[0] ? D.authors.top[0].n : 0) + " 条</b>，第一名只占全部的 <b>" +
+  D.kpi.top1Share + "%</b>。右边那张图是长尾的形状：绝大多数账号只发过 1 条。" +
+  "这对做内容分析是好事——样本不是被少数大号支配的，但反过来也意味着单个账号的粉丝效应解释不了数据里的差异。";
+</script>
+</body>
+</html>
